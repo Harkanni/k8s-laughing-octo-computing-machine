@@ -70,6 +70,10 @@ const restaurants = [
   },
 ];
 
+app.get("/", (req, res) => {
+  res.send("Welcome to the Restaurant API!");
+});
+
 // Health Route
 app.get("/health", (req, res) => {
   res.status(200).json({
