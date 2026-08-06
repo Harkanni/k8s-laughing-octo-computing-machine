@@ -17,3 +17,24 @@ spec:
         image: hello-k8s:v1
         ports:
         - containerPort: 3000
+        env: 
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: hello-secret
+              key: DB_USERNAME
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: hello-secret
+              key: DB_PASSWORD
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hello-secret
+              key: API_KEY
+        - name: WELCOME_MESSAGE
+          valueFrom:
+            configMapKeyRef:
+              name: hello-config
+              key: WELCOME_MESSAGE
